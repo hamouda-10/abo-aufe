@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --linen: #F2ECE4;
+  --linen-dim: #D9CEC1;
+  --taupe: #C8B8A9;
+  --caramel: #C9A27E;
+  --mocha: #8B5E3C;
+  --ink: #2F2219;
+  --head: #3B2719;
+
+  --u: min(100vw / 1440, 100vh / 668);
+  --n: min(100vw / 1440, 1.25px);
+  --r: 1px;
+  --ox: 0px;
+  --oy: 0px;
+}
+
+@media (max-width: 819px), (orientation: portrait) and (max-width: 1024px) {
+  :root {
+    --n: min(100vw / 600, 1px);
+    --u: min(100vw / 820, 100vh / 700);
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--linen);
+    color: var(--ink);
+    font-family: 'Cairo', 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background-color: var(--linen);
+  }
+}
+
+.font-fraunces {
+  font-family: 'Fraunces', serif;
+}
+
+.font-ruqaa {
+  font-family: 'Aref Ruqaa', 'Cairo', serif;
+}
+
+.font-cairo {
+  font-family: 'Cairo', 'Manrope', sans-serif;
+}
+
+.font-manrope {
+  font-family: 'Manrope', 'Cairo', sans-serif;
+}
+
+.font-anton {
+  font-family: 'Anton', sans-serif;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawerInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawerIn {
+  animation: drawerInRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hide scrollbar for category pills */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F2ECE4;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8B8A9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5E3C;
+}
+
+/* Entrance fade-in support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scaleIn,
+  .animate-slideUp,
+  .animate-drawerIn,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
